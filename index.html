@@ -4,13 +4,17 @@
   <meta charset="UTF-8" />
   <title>Kevin Munoz-Rivera | Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Kevin Munoz-Rivera's portfolio: software development, business data analytics, and Computer Science & Systems at UW Tacoma."
+  />
 
   <style>
     :root {
       --bg: #050816;
       --bg-alt: #0f172a;
       --card: #0b1220;
-      --accent: #2563eb;
+      --accent: #93c5fd;
       --accent-soft: rgba(37, 99, 235, 0.15);
       --text-main: #e5e7eb;
       --text-muted: #9ca3af;
@@ -30,7 +34,8 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
       background: radial-gradient(circle at top, #1d2746 0, #020617 55%);
       color: var(--text-main);
       line-height: 1.6;
@@ -44,6 +49,11 @@
 
     a:hover {
       text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 4px;
     }
 
     header {
@@ -197,6 +207,11 @@
       box-shadow: var(--shadow-soft);
     }
 
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
     .profile-wrap {
       display: flex;
       gap: 0.9rem;
@@ -216,6 +231,10 @@
       border: 1px solid rgba(148, 163, 184, 0.28);
       box-shadow: 0 14px 28px rgba(2, 6, 23, 0.55);
       flex: 0 0 auto;
+    }
+
+    .profile-meta {
+      min-width: 0;
     }
 
     .profile-meta strong {
@@ -252,6 +271,11 @@
       letter-spacing: 0.16em;
     }
 
+    .section-description {
+      max-width: 520px;
+      text-align: right;
+    }
+
     .card {
       background: linear-gradient(
         145deg,
@@ -279,7 +303,8 @@
       font-size: 0.88rem;
     }
 
-    .skills-grid {
+    .skills-grid,
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
@@ -308,25 +333,17 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 560px) {
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .experience-list {
       margin-top: 0.8rem;
       margin-left: 1.3rem;
     }
 
     .experience-list li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.6rem;
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
+    .experience-card + .experience-card {
+      margin-top: 1rem;
     }
 
     .project-card {
@@ -334,7 +351,7 @@
       flex-direction: column;
     }
 
-    .project-card .project-status {
+    .project-status {
       align-self: flex-start;
       display: inline-block;
       font-size: 0.8rem;
@@ -346,6 +363,7 @@
     }
 
     .project-title {
+      font-size: 1rem;
       font-weight: 600;
       margin-bottom: 0.25rem;
     }
@@ -359,6 +377,14 @@
     .project-card .hero-actions {
       margin-top: auto;
       padding-top: 0.8rem;
+    }
+
+    .credential-image {
+      display: block;
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      margin: 0.8rem auto 1.2rem;
     }
 
     .resume-box {
@@ -377,6 +403,10 @@
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
       gap: 1.2rem;
+    }
+
+    .contact-grid a {
+      overflow-wrap: anywhere;
     }
 
     .profile-links {
@@ -406,21 +436,15 @@
         gap: 0.45rem;
       }
 
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .hero,
+      .projects-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
 
-      .section-header .muted {
-        text-align: left !important;
-        max-width: 100% !important;
+      .section-description {
+        text-align: left;
+        max-width: 100%;
       }
     }
 
@@ -441,6 +465,10 @@
         padding: 0.3rem 0.55rem;
       }
 
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
       .profile-wrap {
         align-items: flex-start;
       }
@@ -448,6 +476,18 @@
       .profile-pic {
         width: 68px;
         height: 68px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
       }
     }
   </style>
@@ -459,7 +499,7 @@
     <div>
       <div class="brand-name">Kevin Munoz-Rivera</div>
       <div class="brand-tagline">
-        Computer Science Student · Aspiring Software Developer
+        Computer Science Student · Software Development &amp; Data Analytics
       </div>
     </div>
 
@@ -478,23 +518,29 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-text">
-      <div class="hero-sub">Aspiring Software Developer</div>
+      <div class="hero-sub">
+        Software Development &amp; Business Data Analytics
+      </div>
 
-      <h1>
-        Building my path in
-        <span class="hero-highlight">Software and Technology</span>
+      <h1 id="hero-title">
+        Building software. Exploring
+        <span class="hero-highlight">what data can tell us.</span>
       </h1>
 
       <div class="hero-actions">
         <a
           class="btn-primary"
-          href="Resume.pdf?v=20261105"
+          href="Resume.pdf?v=20261208"
           target="_blank"
           rel="noopener noreferrer"
         >
           View Resume
+        </a>
+
+        <a class="btn-ghost" href="#projects">
+          Explore My Projects
         </a>
 
         <a class="btn-ghost" href="#contact">
@@ -503,8 +549,8 @@
       </div>
     </div>
 
-    <aside class="hero-card">
-      <h3>Professional Profile</h3>
+    <aside class="hero-card" aria-labelledby="profile-title">
+      <h2 id="profile-title">Professional Profile</h2>
 
       <p>Computer Science Student</p>
 
@@ -517,18 +563,21 @@
           class="profile-pic"
           src="Images/profile.jpeg"
           alt="Profile photo of Kevin Munoz-Rivera"
+          width="80"
+          height="80"
         />
 
         <div class="profile-meta">
           <strong>Kevin Munoz-Rivera</strong>
-          <span>Java · C++ · Python · SQL · HTML/CSS · Git</span>
+          <span>Java · C++ · Python · SQL · Git</span>
           <span>B.A. Computer Science &amp; Systems</span>
         </div>
       </div>
 
       <p class="muted">
-        Continuously improving my programming, problem-solving, and software
-        development skills through hands-on projects.
+        Interested in software development and business data analytics
+        opportunities that combine programming, problem-solving, and
+        practical decision-making.
       </p>
     </aside>
   </section>
@@ -543,23 +592,30 @@
 
     <div class="card">
       <p>
-        I’m a computer science student building a strong foundation in software
-        development through coursework, independent practice, and hands-on projects.
-        I enjoy learning how software works, approaching problems step by step, and
-        transforming ideas into working programs.
+        <strong>
+          I'm interested in what happens between recognizing a problem
+          and building something people can use.
+        </strong>
+        That curiosity draws me to both software development and business
+        data analytics: I want to understand how things work, question what
+        could work better, and turn that understanding into practical
+        improvements.
       </p>
 
       <p>
-        I am continuously strengthening my understanding of object-oriented
-        programming, data structures, algorithms, SQL, and C++.
-        Each project gives me an opportunity to improve the way I design, organize,
-        and evaluate my code.
+        My background in managing people and daily operations shapes how
+        I approach technology. I think about who will use a tool, what gets
+        in their way, and whether a solution makes their work easier.
+        It also reminds me that listening, explaining decisions, and
+        adapting when circumstances change are part of solving the problem.
       </p>
 
       <p>
-        My goal is to continue growing into a well-rounded software developer and
-        contribute to meaningful projects while gaining professional experience in
-        the technology industry.
+        As I finish my Computer Science &amp; Systems degree at UW Tacoma,
+        I'm looking to bring that perspective to a team where I can
+        contribute, learn from feedback, and take on increasingly
+        challenging work. I want to build software I can explain and
+        stand behind, and use data to make better-informed decisions.
       </p>
     </div>
   </section>
@@ -585,9 +641,13 @@
       </div>
 
       <div class="card skill-group">
-        <h3>Databases</h3>
+        <h3>Databases &amp; Analytics</h3>
         <ul class="skill-tags">
           <li>SQL</li>
+          <li>MySQL Server</li>
+          <li>Relational Database Design</li>
+          <li>Data Cleaning &amp; Analysis</li>
+          <li>Excel</li>
         </ul>
       </div>
 
@@ -596,18 +656,22 @@
         <ul class="skill-tags">
           <li>Git</li>
           <li>GitHub</li>
+          <li>YouTrack</li>
           <li>IntelliJ IDEA</li>
           <li>JUnit</li>
+          <li>CMake / CTest</li>
+          <li>Unit Testing</li>
+          <li>Integration Testing</li>
         </ul>
       </div>
 
       <div class="card skill-group">
-        <h3>Core Skills</h3>
+        <h3>Software Foundations</h3>
         <ul class="skill-tags">
           <li>Object-Oriented Programming</li>
           <li>Data Structures &amp; Algorithms</li>
-          <li>API Integration</li>
-          <li>Automated Testing</li>
+          <li>MVC Architecture</li>
+          <li>HTTP APIs</li>
           <li>Problem Solving</li>
         </ul>
       </div>
@@ -621,25 +685,95 @@
         <h2 class="section-title">Projects</h2>
       </div>
 
-      <div class="muted" style="max-width: 520px; text-align: right;">
-        A collection of projects that demonstrate my growth in programming,
-        problem-solving, and software development through hands-on experience.
-      </div>
+      <p class="muted section-description">
+        Applications, games, and algorithms that put software design,
+        custom data structures, databases, and testing into practice.
+      </p>
     </div>
 
     <div class="projects-grid">
       <article class="card project-card">
         <div class="project-status">Course Project</div>
-        <div class="project-title">Battleship</div>
+        <h3 class="project-title">Restaurant Ordering System</h3>
+
+        <div class="project-tech">
+          Java · Swing · MySQL
+        </div>
+
+        <p>
+          A Java Swing application connected to a 15-table MySQL database
+          for customer entry, menu browsing, and date-filtered sales
+          reporting.
+        </p>
+
+        <p>
+          Created 7 scenario queries and 5 analytical queries to explore
+          restaurant operations, including completed-order sales by
+          item and category.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-ghost"
+            href="https://github.com/kevinmrivera-cs/RestaurantOrderingSystem"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository →
+          </a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-status">Three-Person Course Project</div>
+        <h3 class="project-title">Dungeon Adventure</h3>
+
+        <div class="project-tech">
+          Java · JUnit · Depth-First Search
+        </div>
+
+        <p>
+          Collaborated on a TCSS 360 dungeon game. My contribution adapted
+          prior maze-generation work into randomized depth-first search
+          connecting 25 rooms in a 5-by-5 grid.
+        </p>
+
+        <p>
+          Implemented connectivity validation and nonoverlapping
+          special-room placement, with JUnit checks for maze passages,
+          room reachability, and boundary conditions.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-ghost"
+            href="https://github.com/AramisxOrdonezxCodez/Dungeon-Adventure-"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Team Repository →
+          </a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-status">Course Project</div>
+        <h3 class="project-title">Battleship</h3>
+
         <div class="project-tech">
           C++ · Data Structures · CMake · CTest
         </div>
 
         <p>
-          A console Battleship game that puts custom data structures into practice:
-          an array list manages ship fleets, and a circular queue guides CPU
-          targeting after a hit. Includes guided ship placement, side-by-side
-          boards, live sinking scores, named ship alerts, and automated tests.
+          A console Battleship game using a custom array list for fleets
+          and a circular queue for CPU follow-up targeting. Validates ship
+          placement and repeated shots.
+        </p>
+
+        <p>
+          Separates game logic from a reusable data-structure library,
+          with automated game and library tests organized through
+          CMake and CTest.
         </p>
 
         <div class="hero-actions">
@@ -656,17 +790,22 @@
 
       <article class="card project-card">
         <div class="project-status">AI-Assisted Personal Project</div>
-        <div class="project-title">Full-Stack Expression Calculator</div>
+        <h3 class="project-title">Full-Stack Expression Calculator</h3>
+
         <div class="project-tech">
           Java · JavaScript · HTTP API · Data Structures · JUnit
         </div>
 
         <p>
-          A browser-based calculator with a Java HTTP backend and a vanilla
-          JavaScript interface. It validates input, converts infix expressions
-          to postfix notation, and evaluates operator precedence with custom
-          array list, queue, and bounded stack implementations backed by JUnit
-          tests.
+          A browser-based calculator with a Java HTTP backend and a
+          JavaScript interface. Uses a custom stack for infix-to-postfix
+          evaluation and operator precedence.
+        </p>
+
+        <p>
+          Built with AI assistance, with my review and testing focused
+          on input validation, division-by-zero handling, and custom
+          data structures using JUnit.
         </p>
 
         <div class="hero-actions">
@@ -683,15 +822,16 @@
 
       <article class="card project-card">
         <div class="project-status">Course Project</div>
-        <div class="project-title">Lucky Seven Craps Casino</div>
+        <h3 class="project-title">Lucky Seven Craps Casino</h3>
+
         <div class="project-tech">
           Java · Swing · MVC · JUnit · Animation · Audio
         </div>
 
         <p>
-          A Java Swing Craps casino game with a title screen, bank management,
-          betting, animated dice rolls, sound effects, standard rules, and model
-          tests.
+          A Java Swing Craps casino game with a title screen, bank
+          management, betting, animated dice rolls, sound effects,
+          standard rules, and model tests.
         </p>
 
         <div class="hero-actions">
@@ -708,15 +848,16 @@
 
       <article class="card project-card">
         <div class="project-status">Course Project</div>
-        <div class="project-title">Maze Generator and Solver</div>
+        <h3 class="project-title">Maze Generator and Solver</h3>
+
         <div class="project-tech">
           Java · Graphs · Depth-First Search · Recursion · Pathfinding
         </div>
 
         <p>
-          A Java program that generates random mazes, represents them as graphs
-          using an adjacency matrix, and uses depth-first search to find and
-          display a path from the entrance to the exit.
+          A Java program that generates random mazes, represents them
+          as graphs using an adjacency matrix, and uses depth-first
+          search to find and display a path from the entrance to the exit.
         </p>
 
         <div class="hero-actions">
@@ -733,15 +874,16 @@
 
       <article class="card project-card">
         <div class="project-status">Course Project</div>
-        <div class="project-title">Pig Dice Game</div>
+        <h3 class="project-title">Pig Dice Game</h3>
+
         <div class="project-tech">
           Java · Swing · MVC · JUnit · Animation · Audio
         </div>
 
         <p>
-          An upgraded Java Pig dice game with Swing and console interfaces,
-          human-versus-CPU gameplay, animated dice, sound effects, automated
-          model tests, and an MVC architecture.
+          An upgraded Java Pig dice game with Swing and console
+          interfaces, human-versus-CPU gameplay, animated dice,
+          sound effects, automated model tests, and an MVC architecture.
         </p>
 
         <div class="hero-actions">
@@ -765,28 +907,28 @@
         <h2 class="section-title">Certificates &amp; Achievements</h2>
       </div>
 
-      <div class="muted" style="max-width: 520px; text-align: right;">
-        Achievements that reflect my technical growth, continuous learning,
-        and involvement in computer science.
-      </div>
+      <p class="muted section-description">
+        Technical learning and participation beyond the classroom.
+      </p>
     </div>
 
     <div class="projects-grid">
       <article class="card project-card">
         <div class="project-status">Competition</div>
-        <div class="project-title">
+        <h3 class="project-title">
           ICPC Regional Programming Competition
-        </div>
+        </h3>
 
         <div class="project-tech">
           Competitive Programming · Team Collaboration · Problem Solving
         </div>
 
         <p>
-          Participated in the ICPC Regional Programming Competition as part of a
-          team solving algorithmic programming challenges under strict time
-          constraints. The experience strengthened my analytical thinking,
-          teamwork, and ability to approach difficult problems under pressure.
+          Participated in the ICPC Regional Programming Competition as
+          part of a team solving algorithmic programming challenges under
+          strict time constraints. The experience strengthened my
+          analytical thinking, teamwork, and ability to approach difficult
+          problems under pressure.
         </p>
 
         <div class="hero-actions">
@@ -805,27 +947,22 @@
         <div class="project-status">Skill Credential</div>
 
         <img
+          class="credential-image"
           src="Images/querying-data-badge.png"
           alt="Global Career Accelerator Querying Data badge featuring Intel"
-          style="
-            display: block;
-            width: 100%;
-            max-width: 210px;
-            height: auto;
-            margin: 0.8rem auto 1.2rem;
-          "
           loading="lazy"
         />
 
-        <h3 class="project-title">Querying Data</h3>
+        <h3 class="project-title">Querying Data Certification</h3>
 
         <div class="project-tech">
-          The Global Career Accelerator · SQL
+          Global Career Accelerator · SQL · November 2026
         </div>
 
         <p>
-          Earned a credential in using SQL to pull data from large datasets.
-          Applied SQL skills through hands-on data analysis projects.
+          Earned a credential in using SQL to pull data from large
+          datasets. Applied SQL skills through hands-on data analysis
+          projects.
         </p>
 
         <div class="hero-actions">
@@ -850,65 +987,42 @@
       </div>
     </div>
 
-    <article class="card project-card" style="margin-bottom: 1rem;">
+    <article class="card project-card experience-card">
       <div class="project-status">Project-Based Training</div>
       <h3 class="project-title">Global Career Accelerator</h3>
       <p class="muted">2026 – Present · Data Analytics Trainee</p>
 
       <p>
-        Building SQL and Python skills through hands-on analysis of real-world
-        datasets. Applying joins, subqueries, grouping, conditional logic, and
-        data cleaning to investigate business questions and develop recommendations.
+        Project-based training in SQL and Python, using data analysis
+        to investigate business questions and develop recommendations.
       </p>
 
       <ul class="experience-list">
         <li>
-          <strong>Sustainability Analysis:</strong>
-          Joined device and environmental-impact data in an Intel-themed project
-          to quantify potential energy and CO2 savings from repurposing devices
-          by age, type, and region.
+          <strong>Intel Sustainability:</strong>
+          Joined device and environmental-impact data; used age cohorts
+          and regional comparisons to estimate energy and CO2 savings
+          from repurposing.
         </li>
 
         <li>
-          <strong>GameJet User Analysis:</strong>
-          Used SQL joins, spending segments, and time-to-first-purchase
-          calculations to examine conversion gaps and revenue patterns.
+          <strong>Crunchbase Startup Funding:</strong>
+          Filtered and ranked startup funding data to compare funding
+          levels across industries and company operating status.
         </li>
 
         <li>
-          <strong>FastKitchen Customer Analysis:</strong>
-          Combined customer and order data to calculate average order value,
-          total spending, and order distribution by location for marketing
-          and operations recommendations.
+          <strong>London Transit:</strong>
+          Analyzed 6,295 records, summarizing activity by zone and travel
+          period to compare usage patterns across locations and times.
         </li>
 
         <li>
-          <strong>Construction &amp; Weather Analysis:</strong>
-          Used subqueries and joins to compare job demand with weather events
-          by region and week, examining seasonal patterns and workforce-planning
-          implications.
-        </li>
-
-        <li>
-          <strong>Python Data Analysis:</strong>
-          Cleaned mixed-type revenue data using loops and type conversion to
-          calculate monthly totals and averages; used dictionaries and
-          conditional logic to analyze enrollment and conference metrics across
-          130+ NCAA Division I universities.
-        </li>
-
-        <li>
-          <strong>NBA &amp; London Transit Analysis:</strong>
-          Analyzed NBA performance from 2004–2020 to compare scoring,
-          three-point shooting, and home-court patterns; summarized 6,295
-          London transit records by zone and travel period.
-        </li>
-
-        <li>
-          <strong>YouTube &amp; Crunchbase Analysis:</strong>
-          Ranked video engagement and examined content trends; filtered and
-          ranked startup funding data to compare company status, funding
-          levels, and industries.
+          <strong>Grammy Website Analytics — Python Final Project:</strong>
+          Analyzed web analytics data for Grammy.com and
+          RecordingAcademy.com to evaluate how a website split affected
+          user engagement and inform recommendations for digital content
+          and audience retention.
         </li>
       </ul>
 
@@ -924,32 +1038,32 @@
       </div>
     </article>
 
-    <div class="card">
-      <p>
-        <strong>Assistant Manager – 1915 KC House</strong>
-      </p>
+    <article class="card experience-card">
+      <h3 class="project-title">1915 KC House</h3>
 
       <p class="muted">
-        March 2019 – Present · Leadership · Team Management · Operations
-      </p>
-
-      <p>
-        As an Assistant Manager, I have developed leadership, communication,
-        organization, and decision-making skills that complement my technical
-        education. Working in a fast-paced environment has strengthened my ability
-        to solve problems under pressure, manage competing priorities, and support
-        a team toward shared goals.
+        March 2019 – Present · Assistant Manager · SeaTac, WA
       </p>
 
       <ul class="experience-list">
-        <li>Support and oversee daily business operations.</li>
-        <li>Supervise, train, and mentor team members.</li>
-        <li>Coordinate employee scheduling and workflow.</li>
-        <li>Manage inventory, ordering, and operational planning.</li>
-        <li>Resolve customer concerns professionally and efficiently.</li>
-        <li>Maintain effective teamwork during high-volume service periods.</li>
+        <li>
+          Coordinate daily operations, employee scheduling, and training
+          while supporting a team of more than 20 employees.
+        </li>
+
+        <li>
+          Analyze labor and sales data to adjust staffing during changing
+          sales volumes and communicate operational priorities to
+          leadership.
+        </li>
+
+        <li>
+          Optimized reporting spreadsheets, reducing recurring reporting
+          time by approximately 50%; developed tracking tools to support
+          daily decisions.
+        </li>
       </ul>
-    </div>
+    </article>
   </section>
 
   <section id="resume">
@@ -964,7 +1078,7 @@
       <div>
         <a
           class="btn-primary"
-          href="Resume.pdf?v=20261105"
+          href="Resume.pdf?v=20261208"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -973,8 +1087,8 @@
       </div>
 
       <p class="resume-note">
-        View or download my resume to learn more about my education, technical
-        skills, projects, and professional experience.
+        View or download my resume for details about my education,
+        technical skills, projects, and professional experience.
       </p>
     </div>
   </section>
@@ -997,9 +1111,10 @@
         </p>
 
         <p class="muted">
-          I'm always open to connecting with fellow students, developers,
-          recruiters, and professionals. Whether it's for collaboration,
-          networking, or career opportunities, I'd be happy to hear from you.
+          I'm open to connecting about software development, data
+          analytics, and opportunities to collaborate. Whether you're
+          a recruiter, developer, or fellow student, I'd be happy
+          to hear from you.
         </p>
       </div>
 
@@ -1040,8 +1155,7 @@
 </footer>
 
 <script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
